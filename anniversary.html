@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一周年纪念日</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9e3e3, #f5d0d0, #f9c8c8);
+            color: #5a3d3d;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            position: relative;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 28px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #d63384;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8b5a5a;
+            margin-bottom: 20px;
+        }
+        
+        .anniversary-counter {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+            text-align: center;
+            border: 2px solid #ffccd5;
+        }
+        
+        .counter-title {
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+        
+        .counter-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .counter-item {
+            background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+            border-radius: 15px;
+            padding: 20px 15px;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.2);
+        }
+        
+        .counter-value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #d63384;
+            line-height: 1;
+        }
+        
+        .counter-label {
+            font-size: 1rem;
+            color: #8b5a5a;
+            margin-top: 8px;
+        }
+        
+        .photo-gallery {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #ffccd5 #f9e3e3;
+        }
+        
+        .gallery-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .gallery-container::-webkit-scrollbar-track {
+            background: #f9e3e3;
+            border-radius: 10px;
+        }
+        
+        .gallery-container::-webkit-scrollbar-thumb {
+            background: #ffccd5;
+            border-radius: 10px;
+        }
+        
+        .photo-item {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .message-wall {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+            border: 2px solid #ffccd5;
+        }
+        
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .message-input {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #ffccd5;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: #d63384;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #ff4d6d, #d63384);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            align-self: flex-end;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(214, 51, 132, 0.3);
+        }
+        
+        .messages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .message-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #ffccd5;
+        }
+        
+        .message-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .message-date {
+            font-size: 0.85rem;
+            color: #8b5a5a;
+            text-align: right;
+        }
+        
+        .music-player {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+            border: 2px solid #ffccd5;
+        }
+        
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .play-btn {
+            background: linear-gradient(135deg, #ff4d6d, #d63384);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            transition: transform 0.2s;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #8b5a5a;
+            font-size: 1rem;
+            border-top: 1px solid #ffccd5;
+            margin-top: 30px;
+        }
+        
+        .footer-heart {
+            color: #ff4d6d;
+            margin: 0 5px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .counter-item {
+                min-width: 100px;
+                padding: 15px 10px;
+            }
+            
+            .counter-value {
+                font-size: 2.2rem;
+            }
+            
+            .photo-item {
+                width: 240px;
+                height: 180px;
+            }
+            
+            .message-wall, .anniversary-counter, .music-player {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .counter-box {
+                gap: 10px;
+            }
+            
+            .counter-item {
+                min-width: 80px;
+                padding: 12px 8px;
+            }
+            
+            .counter-value {
+                font-size: 1.8rem;
+            }
+            
+            .player-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        .love-letter {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+            border: 2px solid #ffccd5;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+        
+        .love-letter p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="heart-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h1>一周年快乐</h1>
+            <p class="subtitle">从相遇的那天起，每一天都因你而变得特别</p>
+        </header>
+        
+        <section class="anniversary-counter">
+            <h2 class="counter-title">我们领证已经</h2>
+            <div class="counter-box">
+                <div class="counter-item">
+                    <div class="counter-value" id="days">365</div>
+                    <div class="counter-label">天</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value" id="hours">8760</div>
+                    <div class="counter-label">小时</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value" id="minutes">525600</div>
+                    <div class="counter-label">分钟</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value" id="seconds">31536000</div>
+                    <div class="counter-label">秒</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #8b5a5a; font-style: italic;">
+                每一天都值得纪念，每一刻都充满甜蜜
+            </p>
+        </section>
+        
+        <section class="photo-gallery">
+            <h2 class="section-title">
+                <i class="fas fa-images"></i> 我们的甜蜜瞬间
+            </h2>
+            <div class="gallery-container" id="gallery">
+                <!-- 照片将通过JavaScript动态添加 -->
+            </div>
+        </section>
+        
+        <section class="love-letter">
+            <p>亲爱的，</p>
+            <p>不知不觉，我们已从恋人成为伴侣，携手走过了法律认可的第一个365天。领证一周年快乐——这张小小的证件，承载了我们郑重的承诺，也开启了我们余生长长的陪伴。</p>
+            <p>从相遇、相爱，到决定将彼此的名字写入同一个户口本，这一路像是星光铺成的旅程。那些看似平常的日子，因为你在身边，都成了值得珍藏的画面。谢谢你，用温柔与坚定教会我"家"的意义，让"我们"成为我最安心的归属。</p>
+            <p>真正的爱情，是法律面前的庄严签字，也是生活里每一顿热气腾腾的饭菜、每一次深夜的拥抱。婚姻的第一页刚刚写满一年，我已在心底期待和你一起，一页一页，写到白头。</p>
+            <p>一周年，是纪念，更是序章。余生漫漫，春夏秋冬，都愿与你共度，在平凡烟火里，续写我们独一无二的故事。</p>
+            <p>永远爱你。</p>
+        </section>
+        
+        <section class="message-wall">
+            <h2 class="section-title">
+                <i class="fas fa-comment-dots"></i> 爱的留言墙
+            </h2>
+            <form class="message-form" id="messageForm">
+                <textarea class="message-input" id="messageInput" placeholder="在这里写下你想对TA说的话..."></textarea>
+                <button type="submit" class="submit-btn">留下爱的留言</button>
+            </form>
+            <div class="messages-container" id="messagesContainer">
+                <!-- 留言将通过JavaScript动态添加 -->
+            </div>
+        </section>
+        
+        <section class="music-player">
+            <h2 class="section-title">
+                <i class="fas fa-music"></i> 纪念日音乐
+            </h2>
+            <p style="color: #8b5a5a; margin-bottom: 10px;">让音乐为我们的纪念日增添浪漫氛围</p>
+            <div class="player-controls">
+                <button class="play-btn" id="playBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" id="volumeControl" min="0" max="100" value="50">
+                </div>
+                <div id="songTitle" style="color: #d63384; font-weight: bold;">Perfect - Ed Sheeran</div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>用心制作，献给最爱的你 <span class="footer-heart">❤️</span></p>
+            <p>© 2026 一周年纪念日 | 愿爱永恒</p>
+        </footer>
+    </div>
+    
+    <!-- 背景音乐 -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/Ed+Sheeran+-+Perfect.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <script>
+        // 设置纪念日日期（一年前）
+        const anniversaryDate = new Date();
+        anniversaryDate.setFullYear(anniversaryDate.getFullYear() - 1);
+        
+        // 更新纪念日计时器
+        function updateAnniversaryCounter() {
+            const now = new Date();
+            const diff = now - anniversaryDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor(diff / (1000 * 60));
+            const seconds = Math.floor(diff / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // 初始化照片库
+        // 初始化照片库
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            const photos = ['照片1.jpg', '照片2.jpg', '照片3.jpg', '照片4.jpg', '照片5.jpg', '照片6.jpg'];
+            
+            photos.forEach((photo, index) => {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'photo-item';
+                
+                const img = document.createElement('img');
+                img.src = `photos/${photo}`;
+                img.alt = `纪念照片 ${index + 1}`;
+                
+                photoItem.appendChild(img);
+                gallery.appendChild(photoItem);
+            });
+        }
+        
+        // 初始化留言功能
+        function initMessageWall() {
+            const messageForm = document.getElementById('messageForm');
+            const messageInput = document.getElementById('messageInput');
+            const messagesContainer = document.getElementById('messagesContainer');
+            
+            // 加载现有留言
+            const savedMessages = JSON.parse(localStorage.getItem('anniversaryMessages')) || [];
+            
+            savedMessages.forEach(message => {
+                addMessageToWall(message.text, message.date);
+            });
+            
+            // 添加新留言
+            messageForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const messageText = messageInput.value.trim();
+                
+                if (messageText) {
+                    const now = new Date();
+                    const dateStr = now.toLocaleDateString('zh-CN') + ' ' + now.toLocaleTimeString('zh-CN', {hour: '2-digit', minute:'2-digit'});
+                    
+                    // 保存到本地存储
+                    const savedMessages = JSON.parse(localStorage.getItem('anniversaryMessages')) || [];
+                    savedMessages.push({text: messageText, date: dateStr});
+                    localStorage.setItem('anniversaryMessages', JSON.stringify(savedMessages));
+                    
+                    // 添加到留言墙
+                    addMessageToWall(messageText, dateStr);
+                    
+                    // 清空输入框
+                    messageInput.value = '';
+                }
+            });
+        }
+        
+        // 添加留言到留言墙
+        function addMessageToWall(text, date) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            
+            const messageCard = document.createElement('div');
+            messageCard.className = 'message-card';
+            
+            messageCard.innerHTML = `
+                <p class="message-text">${text}</p>
+                <div class="message-date">${date}</div>
+            `;
+            
+            // 将新留言添加到最前面
+            messagesContainer.insertBefore(messageCard, messagesContainer.firstChild);
+        }
+        
+        // 初始化音乐播放器
+        function initMusicPlayer() {
+            const playBtn = document.getElementById('playBtn');
+            const volumeControl = document.getElementById('volumeControl');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            const playIcon = playBtn.querySelector('i');
+            
+            // 播放/暂停控制
+            playBtn.addEventListener('click', function() {
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play();
+                    playIcon.className = 'fas fa-pause';
+                } else {
+                    backgroundMusic.pause();
+                    playIcon.className = 'fas fa-play';
+                }
+            });
+            
+            // 音量控制
+            volumeControl.addEventListener('input', function() {
+                backgroundMusic.volume = this.value / 100;
+            });
+            
+            // 设置初始音量
+            backgroundMusic.volume = volumeControl.value / 100;
+            
+            // 自动播放处理
+            document.addEventListener('click', function initAutoplay() {
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play().then(() => {
+                        playIcon.className = 'fas fa-pause';
+                    }).catch(e => {
+                        console.log("自动播放被阻止:", e);
+                    });
+                }
+                document.removeEventListener('click', initAutoplay);
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAnniversaryCounter();
+            initGallery();
+            initMessageWall();
+            initMusicPlayer();
+            
+            // 每秒更新一次计时器
+            setInterval(updateAnniversaryCounter, 1000);
+            
+            // 添加一些示例留言
+            const exampleMessages = [
+                "与你相遇是我一生中最美好的意外。",
+                "每一天都比前一天更爱你。",
+                "感谢你让我的生活充满阳光。",
+                "一周年快乐，期待我们的未来！",
+                "愿与你共度余生的每一个春夏秋冬。",
+                "领证那一刻，是我最幸福的决定。"
+            ];
+            
+            // 如果本地存储中没有留言，添加示例留言
+            if (!localStorage.getItem('anniversaryMessages')) {
+                // 全部设置为2026年4月15日，不同时间段
+                const times = ['09:30', '10:15', '11:45', '14:20', '16:00', '20:30'];
+                
+                exampleMessages.forEach((message, index) => {
+                    const exampleDateStr = '2026/4/15 ' + times[index];
+                    addMessageToWall(message, exampleDateStr);
+                });
+                
+                // 保存示例留言到本地存储
+                const savedMessages = exampleMessages.map((message, index) => {
+                    const exampleDateStr = '2026/4/15 ' + times[index];
+                    return {text: message, date: exampleDateStr};
+                });
+                
+                localStorage.setItem('anniversaryMessages', JSON.stringify(savedMessages.reverse()));
+            }
+        });
+        
+        // 添加页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s';
+            
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
